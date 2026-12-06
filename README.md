@@ -16,6 +16,38 @@ zaman damgalı kayıtlar olarak saklanır.
 `.env` gizli bilgileri içerir ve Git tarafından yok sayılır. Örnek dosyayı
 üretim ortamında kullanmayın.
 
+## Docker Desktop ile tüm platformu çalıştırma
+
+Windows'ta Docker Desktop'ı kurup açın ve Docker Engine'in hazır olmasını
+bekleyin. Gerekirse WSL 2 backend'ini etkinleştirin. Ardından proje kökünde:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+`.env` içindeki `POSTGRES_PASSWORD` ve `HOST_API_KEY` değerlerini değiştirin.
+Compose bağlantı dizesini oluşturduğu için veritabanı parolası URL-güvenli
+karakterlerden oluşmalıdır (harf, rakam, `-` ve `_`). IKWIW widget'ını
+kullanacaksanız `IKWIW_API_URL` ve `IKWIW_API_KEY` değerlerini de tanımlayın.
+
+```powershell
+docker compose up --build -d
+docker compose ps
+docker compose logs -f storefront
+```
+
+Mağaza ve API `http://127.0.0.1:8000/` adresinde, Swagger
+`http://127.0.0.1:8000/docs` adresindedir. `APP_PORT` ile mağazanın host
+portunu, `POSTGRES_PORT` ile PostgreSQL'in host portunu değiştirebilirsiniz.
+Compose içindeki `storefront` servisi başlangıçta migration'ları ve ürün
+aktarımı çalıştırır; mevcut FastAPI uygulaması statik frontend'i de sunar.
+`host-backend` servisi yalnızca Compose ağı içinde `storefront` tarafından
+kullanılır.
+
+PostgreSQL verileri `catalog_postgres_data` named volume'unda kalıcıdır.
+`docker compose down` container'ları durdurur ama veriyi korur. Named volume'u
+ve veritabanı verilerini silmek için `docker compose down -v` komutunu çalıştırın.
+
 ## Şema ve sentetik ürünleri yükleme
 
 ```powershell
@@ -44,12 +76,20 @@ ara toplam tarayıcının `localStorage` alanında saklanır. Ana sayfa ve ürü
 listeleme alanında sağ alttaki “İyi öneriler” düğmesi IKWIW öneri widget'ını
 açar. Widget, `POST /api/v1/widget/query` üzerinden öneri servisine bağlanır;
 ürün SKU/adı ile eşleşen öneriler mağaza kataloğundaki ürün kartlarıyla
-gösterilir ve sepete eklenebilir. Sepet penceresindeki “Sepeti onayla” işlemi,
+gösterilir ve sepete eklenebilir. IKWIW erişilemiyorsa hata yalnızca widget
+içinde gösterilir; katalog, arama ve yerel sepet işlemleri çalışmaya devam eder.
+Sepet penceresindeki “Sepeti onayla” işlemi,
 ürün SKU'su, miktarı ve beklenen birim fiyatını `POST
 /api/v1/host-carts/checkout` üzerinden Host Backend'e gönderir. Sepet yalnızca
 Host Backend'in onaylı ve aynı içerikli yanıtı doğrulandıktan sonra temizlenir;
 başarısız veya zaman aşımına uğrayan aktarım aynı checkout kimliğiyle güvenle
 tekrar denenebilir.
+
+Arayüz farklı ekranlara uyum sağlar: masaüstünde ürünler dört, tablette üç
+sütunda; mobilde iki sütunda veya dar telefonlarda yatay kartlar hâlinde
+gösterilir. Mobil navigasyon açılır menü, sepet alt panel olarak sunulur;
+öneri widget'ı küçük ekran genişliğine ve güvenli alan boşluklarına göre
+konumlanır.
 
 ## Host backend (IKWIW widget proxy)
 

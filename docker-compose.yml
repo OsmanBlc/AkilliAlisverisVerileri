@@ -16,5 +16,54 @@ services:
       timeout: 5s
       retries: 10
 
+  host-backend:
+    build: .
+    restart: unless-stopped
+    command: ["uvicorn", "host_backend.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-catalog}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-catalog}"
+      HOST_API_KEY: ${HOST_API_KEY:?Set HOST_API_KEY in .env}
+      IKWIW_API_URL: ${IKWIW_API_URL:-}
+      IKWIW_API_KEY: ${IKWIW_API_KEY:-}
+      WIDGET_ALLOWED_ORIGINS: ${WIDGET_ALLOWED_ORIGINS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  storefront:
+    build: .
+    restart: unless-stopped
+    command:
+      [
+        "sh",
+        "-c",
+        "alembic upgrade head && python -m app.import_products && exec uvicorn app.main:app --host 0.0.0.0 --port 8000",
+      ]
+    environment:
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-catalog}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-catalog}"
+      HOST_BACKEND_URL: http://host-backend:8001
+      HOST_API_KEY: ${HOST_API_KEY:?Set HOST_API_KEY in .env}
+      IKWIW_API_URL: ${IKWIW_API_URL:-}
+      IKWIW_API_KEY: ${IKWIW_API_KEY:-}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      host-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/docs')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
 volumes:
   catalog_postgres_data:

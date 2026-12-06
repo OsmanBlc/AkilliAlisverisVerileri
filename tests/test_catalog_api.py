@@ -2,6 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
+import httpx
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -34,6 +35,23 @@ class FakeAsyncClient:
     async def post(self, url: str, json: dict, headers: dict) -> FakeHostBackendResponse:
         self.calls.append({"url": url, "json": json, "headers": headers})
         return FakeHostBackendResponse()
+
+
+class OfflineAsyncClient:
+    def __init__(self, timeout: float) -> None:
+        self.timeout = timeout
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, exc_type, exc, traceback):
+        return None
+
+    async def post(self, url: str, json: dict, headers: dict):
+        raise httpx.ConnectError(
+            "Host backend is unavailable",
+            request=httpx.Request("POST", url),
+        )
 
 
 class FakeCheckoutResponse:
@@ -191,6 +209,30 @@ class CatalogApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 503)
         self.assertEqual(FakeAsyncClient.calls, [])
+
+    def test_catalog_remains_available_when_widget_backend_is_unavailable(self) -> None:
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "HOST_BACKEND_URL": "http://host-backend.test",
+                    "HOST_API_KEY": "private-host-key",
+                },
+                clear=False,
+            ),
+            patch("app.main.httpx.AsyncClient", OfflineAsyncClient),
+        ):
+            widget = self.client.post(
+                "/api/v1/widget/query",
+                json={"query": "süt"},
+            )
+
+        self.assertEqual(widget.status_code, 502)
+        self.assertEqual(self.client.get("/api/v1/products").status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/categories").status_code, 200)
+        search = self.client.get("/api/v1/products/search", params={"q": "süt"})
+        self.assertEqual(search.status_code, 200)
+        self.assertEqual(len(search.json()), 2)
 
     def test_checkout_proxy_forwards_confirmed_cart_to_host_backend(self) -> None:
         checkout = {

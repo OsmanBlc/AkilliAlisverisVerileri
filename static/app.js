@@ -754,6 +754,26 @@ document.querySelector("#sort-button").addEventListener("click", () => {
   showToast("Sıralama seçenekleri yakında burada.");
 });
 
+const siteHeader = document.querySelector(".site-header");
+const mobileNavToggle = document.querySelector("#mobile-nav-toggle");
+function setMobileNavOpen(open) {
+  siteHeader.classList.toggle("nav-open", open);
+  mobileNavToggle.setAttribute("aria-expanded", String(open));
+  mobileNavToggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+}
+
+mobileNavToggle.addEventListener("click", () => {
+  setMobileNavOpen(mobileNavToggle.getAttribute("aria-expanded") !== "true");
+});
+siteHeader.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => setMobileNavOpen(false));
+});
+document.addEventListener("click", (event) => {
+  if (siteHeader.classList.contains("nav-open") && !siteHeader.contains(event.target)) {
+    setMobileNavOpen(false);
+  }
+});
+
 const widgetLauncher = document.querySelector("#widget-launcher");
 function setWidgetOpen(open) {
   widget.hidden = !open;
@@ -788,6 +808,10 @@ widgetMessages.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !widget.hidden) setWidgetOpen(false);
+  if (event.key === "Escape" && siteHeader.classList.contains("nav-open")) {
+    setMobileNavOpen(false);
+    mobileNavToggle.focus();
+  }
 });
 
 loadCatalog();
