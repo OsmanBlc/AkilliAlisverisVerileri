@@ -1,0 +1,1935 @@
+[
+  {
+    "product_id":"SKU-FL-10433218",
+    "name":"Domates Salçası",
+    "brand":"Kent Ambarı",
+    "category":"Konserve ve sos",
+    "subcategory":"Sos",
+    "price_tl":47.07,
+    "unit":"830 g",
+    "stock_quantity":16,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-BJ-60013389",
+    "name":"Beyaz Peynir",
+    "brand":"Mavi Harman",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":102.92,
+    "unit":"500 g",
+    "stock_quantity":241,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-WZ-38637940",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Anadolu Bahçesi",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":33.77,
+    "unit":"500 g",
+    "stock_quantity":183,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-FY-26542351",
+    "name":"Bitter Çikolata",
+    "brand":"Doğa Sepeti",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":43.31,
+    "unit":"80 g",
+    "stock_quantity":167,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-HY-15594078",
+    "name":"Muz",
+    "brand":"Bereket Durağı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":55.33,
+    "unit":"1 kg",
+    "stock_quantity":226,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CQ-18495931",
+    "name":"Ayçiçek Yağı",
+    "brand":"Bereket Durağı",
+    "category":"Temel gıda",
+    "subcategory":"Yağ",
+    "price_tl":107.83,
+    "unit":"1 L",
+    "stock_quantity":117,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-OX-34131647",
+    "name":"Makarna",
+    "brand":"Bereket Durağı",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":24.2,
+    "unit":"500 g",
+    "stock_quantity":35,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-IU-25534192",
+    "name":"Nohut",
+    "brand":"Mavi Harman",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":52.84,
+    "unit":"1 kg",
+    "stock_quantity":143,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-XX-32764835",
+    "name":"Domates Salçası",
+    "brand":"Doğa Sepeti",
+    "category":"Konserve ve sos",
+    "subcategory":"Sos",
+    "price_tl":50.04,
+    "unit":"830 g",
+    "stock_quantity":191,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-KT-03056413",
+    "name":"Laktozsuz Süt",
+    "brand":"Mavi Harman",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":44.65,
+    "unit":"1 L",
+    "stock_quantity":229,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-PV-53767242",
+    "name":"Tavuk Göğsü",
+    "brand":"Kent Ambarı",
+    "category":"Et ve tavuk",
+    "subcategory":"Tavuk",
+    "price_tl":200.83,
+    "unit":"1 kg",
+    "stock_quantity":92,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-OI-88496965",
+    "name":"Bitter Çikolata",
+    "brand":"Yeşil Hasat",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":41.34,
+    "unit":"80 g",
+    "stock_quantity":35,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-ME-87101226",
+    "name":"Salatalık",
+    "brand":"Anadolu Bahçesi",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":37.05,
+    "unit":"1 kg",
+    "stock_quantity":23,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RU-66978480",
+    "name":"Laktozsuz Süt",
+    "brand":"Kent Ambarı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":47.88,
+    "unit":"1 L",
+    "stock_quantity":220,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-DA-18451462",
+    "name":"Pirinç",
+    "brand":"Sofra Yolu",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":54.36,
+    "unit":"1 kg",
+    "stock_quantity":160,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-MJ-48281489",
+    "name":"Pirinç",
+    "brand":"Anadolu Bahçesi",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":55.81,
+    "unit":"1 kg",
+    "stock_quantity":174,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-BH-52880957",
+    "name":"Makarna",
+    "brand":"Anadolu Bahçesi",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":27.72,
+    "unit":"500 g",
+    "stock_quantity":16,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-UF-54303911",
+    "name":"Tavuk Göğsü",
+    "brand":"Anadolu Bahçesi",
+    "category":"Et ve tavuk",
+    "subcategory":"Tavuk",
+    "price_tl":183.92,
+    "unit":"1 kg",
+    "stock_quantity":152,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-HM-18227824",
+    "name":"Yumurta",
+    "brand":"Bereket Durağı",
+    "category":"Temel gıda",
+    "subcategory":"Yumurta",
+    "price_tl":89.87,
+    "unit":"10 adet",
+    "stock_quantity":135,
+    "in_stock":true,
+    "allergens":[
+      "yumurta"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-HC-63834657",
+    "name":"Kırmızı Mercimek",
+    "brand":"Bereket Durağı",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":47.48,
+    "unit":"1 kg",
+    "stock_quantity":141,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-OL-13315098",
+    "name":"Kaşar Peyniri",
+    "brand":"Yeşil Hasat",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":172.17,
+    "unit":"400 g",
+    "stock_quantity":2,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-EG-30103105",
+    "name":"Kaşar Peyniri",
+    "brand":"Kent Ambarı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":160.39,
+    "unit":"400 g",
+    "stock_quantity":29,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-EP-34738299",
+    "name":"Salatalık",
+    "brand":"Doğa Sepeti",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":39.84,
+    "unit":"1 kg",
+    "stock_quantity":137,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AD-76311656",
+    "name":"Mısır Gevreği",
+    "brand":"Yeşil Hasat",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":84.2,
+    "unit":"350 g",
+    "stock_quantity":196,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-MI-01065133",
+    "name":"Süt",
+    "brand":"Bereket Durağı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":38.1,
+    "unit":"1 L",
+    "stock_quantity":28,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CZ-72624731",
+    "name":"Fındıklı Gofret",
+    "brand":"Kent Ambarı",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":31.69,
+    "unit":"100 g",
+    "stock_quantity":40,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AF-81080132",
+    "name":"Fındıklı Gofret",
+    "brand":"Doğa Sepeti",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":34.14,
+    "unit":"100 g",
+    "stock_quantity":244,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QY-73602606",
+    "name":"Makarna",
+    "brand":"Sofra Yolu",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":31.5,
+    "unit":"500 g",
+    "stock_quantity":184,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-ND-74687234",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Bereket Durağı",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":29.39,
+    "unit":"500 g",
+    "stock_quantity":128,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-GH-98050097",
+    "name":"Bitter Çikolata",
+    "brand":"Sofra Yolu",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":52.57,
+    "unit":"80 g",
+    "stock_quantity":129,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RP-20812191",
+    "name":"Süt",
+    "brand":"Kent Ambarı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":42.37,
+    "unit":"1 L",
+    "stock_quantity":222,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-FA-61939909",
+    "name":"Domates",
+    "brand":"Bereket Durağı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":52.99,
+    "unit":"1 kg",
+    "stock_quantity":215,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QZ-99854353",
+    "name":"Laktozsuz Süt",
+    "brand":"Anadolu Bahçesi",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":45.68,
+    "unit":"1 L",
+    "stock_quantity":155,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-KG-24751079",
+    "name":"Sütlü Çikolata",
+    "brand":"Mavi Harman",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":38.25,
+    "unit":"80 g",
+    "stock_quantity":95,
+    "in_stock":true,
+    "allergens":[
+      "süt",
+      "soya"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-PX-18384251",
+    "name":"Nohut",
+    "brand":"Doğa Sepeti",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":66.3,
+    "unit":"1 kg",
+    "stock_quantity":138,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QJ-42784980",
+    "name":"Ayçiçek Yağı",
+    "brand":"Günışığı",
+    "category":"Temel gıda",
+    "subcategory":"Yağ",
+    "price_tl":109.39,
+    "unit":"1 L",
+    "stock_quantity":236,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RS-41241182",
+    "name":"Mısır Gevreği",
+    "brand":"Kent Ambarı",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":76.86,
+    "unit":"350 g",
+    "stock_quantity":0,
+    "in_stock":false,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-DF-93534874",
+    "name":"Bitter Çikolata",
+    "brand":"Mavi Harman",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":49.2,
+    "unit":"80 g",
+    "stock_quantity":125,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-VC-64005242",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Doğa Sepeti",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":25.88,
+    "unit":"500 g",
+    "stock_quantity":237,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CX-86801128",
+    "name":"Zeytinyağı",
+    "brand":"Günışığı",
+    "category":"Temel gıda",
+    "subcategory":"Yağ",
+    "price_tl":236.02,
+    "unit":"1 L",
+    "stock_quantity":212,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-YC-98262045",
+    "name":"Sütlü Çikolata",
+    "brand":"Doğa Sepeti",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":50.01,
+    "unit":"80 g",
+    "stock_quantity":61,
+    "in_stock":true,
+    "allergens":[
+      "süt",
+      "soya"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-VJ-53315869",
+    "name":"Makarna",
+    "brand":"Doğa Sepeti",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":23.13,
+    "unit":"500 g",
+    "stock_quantity":224,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-ZQ-32260256",
+    "name":"Salatalık",
+    "brand":"Günışığı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":37.99,
+    "unit":"1 kg",
+    "stock_quantity":20,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-MD-34216073",
+    "name":"Ton Balığı",
+    "brand":"Anadolu Bahçesi",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":57.02,
+    "unit":"160 g",
+    "stock_quantity":124,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RE-54330365",
+    "name":"Fındıklı Gofret",
+    "brand":"Günışığı",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":39.69,
+    "unit":"100 g",
+    "stock_quantity":250,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QL-45868501",
+    "name":"Domates Salçası",
+    "brand":"Günışığı",
+    "category":"Konserve ve sos",
+    "subcategory":"Sos",
+    "price_tl":54.83,
+    "unit":"830 g",
+    "stock_quantity":196,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-BM-94019655",
+    "name":"Yulaf Ezmesi",
+    "brand":"Bereket Durağı",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":53.11,
+    "unit":"500 g",
+    "stock_quantity":168,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AH-81693406",
+    "name":"Zeytinyağı",
+    "brand":"Anadolu Bahçesi",
+    "category":"Temel gıda",
+    "subcategory":"Yağ",
+    "price_tl":248.4,
+    "unit":"1 L",
+    "stock_quantity":140,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QH-83561595",
+    "name":"Yulaf Ezmesi",
+    "brand":"Sofra Yolu",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":54.21,
+    "unit":"500 g",
+    "stock_quantity":135,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-IM-48465648",
+    "name":"Ayçiçek Yağı",
+    "brand":"Yeşil Hasat",
+    "category":"Temel gıda",
+    "subcategory":"Yağ",
+    "price_tl":106.14,
+    "unit":"1 L",
+    "stock_quantity":108,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AT-66299468",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Mavi Harman",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":39.49,
+    "unit":"500 g",
+    "stock_quantity":237,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CR-43699577",
+    "name":"Domates",
+    "brand":"Günışığı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":51.09,
+    "unit":"1 kg",
+    "stock_quantity":186,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-VF-38721489",
+    "name":"Muz",
+    "brand":"Anadolu Bahçesi",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":59.96,
+    "unit":"1 kg",
+    "stock_quantity":182,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-EN-34332003",
+    "name":"Fındıklı Gofret",
+    "brand":"Yeşil Hasat",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":31.97,
+    "unit":"100 g",
+    "stock_quantity":171,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-PJ-17693676",
+    "name":"Süt",
+    "brand":"Günışığı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":38.24,
+    "unit":"1 L",
+    "stock_quantity":112,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-JP-01632870",
+    "name":"Yulaf Ezmesi",
+    "brand":"Günışığı",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":74.7,
+    "unit":"500 g",
+    "stock_quantity":115,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-WC-17278895",
+    "name":"Ton Balığı",
+    "brand":"Mavi Harman",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":58.1,
+    "unit":"160 g",
+    "stock_quantity":57,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QW-98687277",
+    "name":"Yulaf Ezmesi",
+    "brand":"Anadolu Bahçesi",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":51.39,
+    "unit":"500 g",
+    "stock_quantity":5,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-TS-34873471",
+    "name":"Yoğurt",
+    "brand":"Kent Ambarı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Yoğurt",
+    "price_tl":61.75,
+    "unit":"1 kg",
+    "stock_quantity":58,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-OY-34558122",
+    "name":"Pirinç",
+    "brand":"Bereket Durağı",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":68.15,
+    "unit":"1 kg",
+    "stock_quantity":1,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AD-23166587",
+    "name":"Ton Balığı",
+    "brand":"Bereket Durağı",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":56.57,
+    "unit":"160 g",
+    "stock_quantity":161,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-AW-36690967",
+    "name":"Salatalık",
+    "brand":"Yeşil Hasat",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":29.75,
+    "unit":"1 kg",
+    "stock_quantity":17,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-OR-46688937",
+    "name":"Yumurta",
+    "brand":"Doğa Sepeti",
+    "category":"Temel gıda",
+    "subcategory":"Yumurta",
+    "price_tl":86.94,
+    "unit":"10 adet",
+    "stock_quantity":220,
+    "in_stock":true,
+    "allergens":[
+      "yumurta"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-IN-67065627",
+    "name":"Süt",
+    "brand":"Mavi Harman",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Süt",
+    "price_tl":33.2,
+    "unit":"1 L",
+    "stock_quantity":131,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-ID-80699016",
+    "name":"Makarna",
+    "brand":"Kent Ambarı",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":25.4,
+    "unit":"500 g",
+    "stock_quantity":171,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-VW-20465375",
+    "name":"Ton Balığı",
+    "brand":"Doğa Sepeti",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":69.25,
+    "unit":"160 g",
+    "stock_quantity":138,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-DW-64641708",
+    "name":"Fındıklı Gofret",
+    "brand":"Sofra Yolu",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":29.22,
+    "unit":"100 g",
+    "stock_quantity":239,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-JP-31003309",
+    "name":"Mısır Gevreği",
+    "brand":"Günışığı",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":88.58,
+    "unit":"350 g",
+    "stock_quantity":147,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-KM-27193745",
+    "name":"Fındıklı Gofret",
+    "brand":"Mavi Harman",
+    "category":"Atıştırmalık",
+    "subcategory":"Bisküvi ve gofret",
+    "price_tl":34.43,
+    "unit":"100 g",
+    "stock_quantity":200,
+    "in_stock":true,
+    "allergens":[
+      "gluten",
+      "süt",
+      "soya",
+      "fındık"
+    ],
+    "diet_labels":[
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-KR-91241904",
+    "name":"Elma",
+    "brand":"Günışığı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":39.5,
+    "unit":"1 kg",
+    "stock_quantity":104,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RM-66319314",
+    "name":"Sütlü Çikolata",
+    "brand":"Günışığı",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":38.08,
+    "unit":"80 g",
+    "stock_quantity":24,
+    "in_stock":true,
+    "allergens":[
+      "süt",
+      "soya"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-GP-19058651",
+    "name":"Beyaz Peynir",
+    "brand":"Bereket Durağı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":126.1,
+    "unit":"500 g",
+    "stock_quantity":90,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-TJ-50671657",
+    "name":"Mısır Gevreği",
+    "brand":"Bereket Durağı",
+    "category":"Kahvaltılık",
+    "subcategory":"Tahıl",
+    "price_tl":73.31,
+    "unit":"350 g",
+    "stock_quantity":119,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-BU-62849877",
+    "name":"Bitter Çikolata",
+    "brand":"Günışığı",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":54.68,
+    "unit":"80 g",
+    "stock_quantity":13,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-WD-94531473",
+    "name":"Elma",
+    "brand":"Sofra Yolu",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":43.02,
+    "unit":"1 kg",
+    "stock_quantity":165,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-FN-99650752",
+    "name":"Bitter Çikolata",
+    "brand":"Kent Ambarı",
+    "category":"Atıştırmalık",
+    "subcategory":"Çikolata",
+    "price_tl":38.84,
+    "unit":"80 g",
+    "stock_quantity":103,
+    "in_stock":true,
+    "allergens":[
+      "soya"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-HM-54549480",
+    "name":"Makarna",
+    "brand":"Günışığı",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":31.58,
+    "unit":"500 g",
+    "stock_quantity":204,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CY-13678377",
+    "name":"Kırmızı Mercimek",
+    "brand":"Anadolu Bahçesi",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":61.76,
+    "unit":"1 kg",
+    "stock_quantity":63,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-XE-01436349",
+    "name":"Yoğurt",
+    "brand":"Günışığı",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Yoğurt",
+    "price_tl":51.4,
+    "unit":"1 kg",
+    "stock_quantity":137,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-RT-88568557",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Günışığı",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":32.06,
+    "unit":"500 g",
+    "stock_quantity":108,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-MN-43135182",
+    "name":"Domates",
+    "brand":"Anadolu Bahçesi",
+    "category":"Meyve ve sebze",
+    "subcategory":"Sebze",
+    "price_tl":43.25,
+    "unit":"1 kg",
+    "stock_quantity":118,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-SO-74989413",
+    "name":"Yoğurt",
+    "brand":"Yeşil Hasat",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Yoğurt",
+    "price_tl":52.92,
+    "unit":"1 kg",
+    "stock_quantity":236,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-DJ-52408240",
+    "name":"Makarna",
+    "brand":"Yeşil Hasat",
+    "category":"Temel gıda",
+    "subcategory":"Makarna",
+    "price_tl":23.35,
+    "unit":"500 g",
+    "stock_quantity":206,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-EC-42710947",
+    "name":"Ton Balığı",
+    "brand":"Yeşil Hasat",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":80.76,
+    "unit":"160 g",
+    "stock_quantity":140,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-FE-52047116",
+    "name":"Domates Salçası",
+    "brand":"Yeşil Hasat",
+    "category":"Konserve ve sos",
+    "subcategory":"Sos",
+    "price_tl":40.51,
+    "unit":"830 g",
+    "stock_quantity":166,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-HJ-90229413",
+    "name":"Elma",
+    "brand":"Kent Ambarı",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":48.74,
+    "unit":"1 kg",
+    "stock_quantity":214,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CT-69993867",
+    "name":"Tavuk Göğsü",
+    "brand":"Mavi Harman",
+    "category":"Et ve tavuk",
+    "subcategory":"Tavuk",
+    "price_tl":152.46,
+    "unit":"1 kg",
+    "stock_quantity":23,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-WN-96499091",
+    "name":"Kırmızı Mercimek",
+    "brand":"Mavi Harman",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":63.28,
+    "unit":"1 kg",
+    "stock_quantity":217,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-KA-34123281",
+    "name":"Muz",
+    "brand":"Sofra Yolu",
+    "category":"Meyve ve sebze",
+    "subcategory":"Meyve",
+    "price_tl":48.94,
+    "unit":"1 kg",
+    "stock_quantity":104,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-TS-67974034",
+    "name":"Beyaz Peynir",
+    "brand":"Doğa Sepeti",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":117.13,
+    "unit":"500 g",
+    "stock_quantity":54,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-IO-71349361",
+    "name":"Kırmızı Mercimek",
+    "brand":"Yeşil Hasat",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":61.83,
+    "unit":"1 kg",
+    "stock_quantity":231,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-VK-24210249",
+    "name":"Tavuk Göğsü",
+    "brand":"Doğa Sepeti",
+    "category":"Et ve tavuk",
+    "subcategory":"Tavuk",
+    "price_tl":156.19,
+    "unit":"1 kg",
+    "stock_quantity":97,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-IF-47174648",
+    "name":"Ton Balığı",
+    "brand":"Sofra Yolu",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":54.47,
+    "unit":"160 g",
+    "stock_quantity":99,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-BF-71906594",
+    "name":"Tam Buğday Ekmeği",
+    "brand":"Yeşil Hasat",
+    "category":"Fırın",
+    "subcategory":"Ekmek",
+    "price_tl":29.42,
+    "unit":"500 g",
+    "stock_quantity":200,
+    "in_stock":true,
+    "allergens":[
+      "gluten"
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-EH-39904902",
+    "name":"Tavuk Göğsü",
+    "brand":"Günışığı",
+    "category":"Et ve tavuk",
+    "subcategory":"Tavuk",
+    "price_tl":217.98,
+    "unit":"1 kg",
+    "stock_quantity":73,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-WA-74296717",
+    "name":"Ton Balığı",
+    "brand":"Günışığı",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":67.34,
+    "unit":"160 g",
+    "stock_quantity":245,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-QZ-55125674",
+    "name":"Pirinç",
+    "brand":"Doğa Sepeti",
+    "category":"Temel gıda",
+    "subcategory":"Bakliyat ve tahıl",
+    "price_tl":72.24,
+    "unit":"1 kg",
+    "stock_quantity":200,
+    "in_stock":true,
+    "allergens":[
+
+    ],
+    "diet_labels":[
+      "vegan",
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-XZ-80715451",
+    "name":"Kaşar Peyniri",
+    "brand":"Mavi Harman",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":152.26,
+    "unit":"400 g",
+    "stock_quantity":183,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-XN-80876038",
+    "name":"Kaşar Peyniri",
+    "brand":"Anadolu Bahçesi",
+    "category":"Süt ve süt ürünleri",
+    "subcategory":"Peynir",
+    "price_tl":147.76,
+    "unit":"400 g",
+    "stock_quantity":48,
+    "in_stock":true,
+    "allergens":[
+      "süt"
+    ],
+    "diet_labels":[
+      "vejetaryen",
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  },
+  {
+    "product_id":"SKU-CS-77034824",
+    "name":"Ton Balığı",
+    "brand":"Kent Ambarı",
+    "category":"Konserve ve sos",
+    "subcategory":"Konserve",
+    "price_tl":63.48,
+    "unit":"160 g",
+    "stock_quantity":247,
+    "in_stock":true,
+    "allergens":[
+      "balık"
+    ],
+    "diet_labels":[
+      "glutensiz"
+    ],
+    "data_source":"synthetic"
+  }
+]

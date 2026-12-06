@@ -1,0 +1,101 @@
+﻿product_id,name,brand,category,subcategory,price_tl,unit,stock_quantity,in_stock,allergens,diet_labels,data_source
+SKU-FL-10433218,Domates Salçası,Kent Ambarı,Konserve ve sos,Sos,47.07,830 g,16,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-BJ-60013389,Beyaz Peynir,Mavi Harman,Süt ve süt ürünleri,Peynir,102.92,500 g,241,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-WZ-38637940,Tam Buğday Ekmeği,Anadolu Bahçesi,Fırın,Ekmek,33.77,500 g,183,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-FY-26542351,Bitter Çikolata,Doğa Sepeti,Atıştırmalık,Çikolata,43.31,80 g,167,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-HY-15594078,Muz,Bereket Durağı,Meyve ve sebze,Meyve,55.33,1 kg,226,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-CQ-18495931,Ayçiçek Yağı,Bereket Durağı,Temel gıda,Yağ,107.83,1 L,117,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-OX-34131647,Makarna,Bereket Durağı,Temel gıda,Makarna,24.2,500 g,35,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-IU-25534192,Nohut,Mavi Harman,Temel gıda,Bakliyat ve tahıl,52.84,1 kg,143,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-XX-32764835,Domates Salçası,Doğa Sepeti,Konserve ve sos,Sos,50.04,830 g,191,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-KT-03056413,Laktozsuz Süt,Mavi Harman,Süt ve süt ürünleri,Süt,44.65,1 L,229,True,"[""süt""]","[""glutensiz""]",synthetic
+SKU-PV-53767242,Tavuk Göğsü,Kent Ambarı,Et ve tavuk,Tavuk,200.83,1 kg,92,True,[],"[""glutensiz""]",synthetic
+SKU-OI-88496965,Bitter Çikolata,Yeşil Hasat,Atıştırmalık,Çikolata,41.34,80 g,35,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-ME-87101226,Salatalık,Anadolu Bahçesi,Meyve ve sebze,Sebze,37.05,1 kg,23,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-RU-66978480,Laktozsuz Süt,Kent Ambarı,Süt ve süt ürünleri,Süt,47.88,1 L,220,True,"[""süt""]","[""glutensiz""]",synthetic
+SKU-DA-18451462,Pirinç,Sofra Yolu,Temel gıda,Bakliyat ve tahıl,54.36,1 kg,160,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-MJ-48281489,Pirinç,Anadolu Bahçesi,Temel gıda,Bakliyat ve tahıl,55.81,1 kg,174,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-BH-52880957,Makarna,Anadolu Bahçesi,Temel gıda,Makarna,27.72,500 g,16,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-UF-54303911,Tavuk Göğsü,Anadolu Bahçesi,Et ve tavuk,Tavuk,183.92,1 kg,152,True,[],"[""glutensiz""]",synthetic
+SKU-HM-18227824,Yumurta,Bereket Durağı,Temel gıda,Yumurta,89.87,10 adet,135,True,"[""yumurta""]","[""glutensiz""]",synthetic
+SKU-HC-63834657,Kırmızı Mercimek,Bereket Durağı,Temel gıda,Bakliyat ve tahıl,47.48,1 kg,141,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-OL-13315098,Kaşar Peyniri,Yeşil Hasat,Süt ve süt ürünleri,Peynir,172.17,400 g,2,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-EG-30103105,Kaşar Peyniri,Kent Ambarı,Süt ve süt ürünleri,Peynir,160.39,400 g,29,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-EP-34738299,Salatalık,Doğa Sepeti,Meyve ve sebze,Sebze,39.84,1 kg,137,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-AD-76311656,Mısır Gevreği,Yeşil Hasat,Kahvaltılık,Tahıl,84.2,350 g,196,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-MI-01065133,Süt,Bereket Durağı,Süt ve süt ürünleri,Süt,38.1,1 L,28,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-CZ-72624731,Fındıklı Gofret,Kent Ambarı,Atıştırmalık,Bisküvi ve gofret,31.69,100 g,40,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-AF-81080132,Fındıklı Gofret,Doğa Sepeti,Atıştırmalık,Bisküvi ve gofret,34.14,100 g,244,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-QY-73602606,Makarna,Sofra Yolu,Temel gıda,Makarna,31.5,500 g,184,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-ND-74687234,Tam Buğday Ekmeği,Bereket Durağı,Fırın,Ekmek,29.39,500 g,128,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-GH-98050097,Bitter Çikolata,Sofra Yolu,Atıştırmalık,Çikolata,52.57,80 g,129,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-RP-20812191,Süt,Kent Ambarı,Süt ve süt ürünleri,Süt,42.37,1 L,222,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-FA-61939909,Domates,Bereket Durağı,Meyve ve sebze,Sebze,52.99,1 kg,215,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-QZ-99854353,Laktozsuz Süt,Anadolu Bahçesi,Süt ve süt ürünleri,Süt,45.68,1 L,155,True,"[""süt""]","[""glutensiz""]",synthetic
+SKU-KG-24751079,Sütlü Çikolata,Mavi Harman,Atıştırmalık,Çikolata,38.25,80 g,95,True,"[""süt"", ""soya""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-PX-18384251,Nohut,Doğa Sepeti,Temel gıda,Bakliyat ve tahıl,66.3,1 kg,138,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-QJ-42784980,Ayçiçek Yağı,Günışığı,Temel gıda,Yağ,109.39,1 L,236,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-RS-41241182,Mısır Gevreği,Kent Ambarı,Kahvaltılık,Tahıl,76.86,350 g,0,False,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-DF-93534874,Bitter Çikolata,Mavi Harman,Atıştırmalık,Çikolata,49.2,80 g,125,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-VC-64005242,Tam Buğday Ekmeği,Doğa Sepeti,Fırın,Ekmek,25.88,500 g,237,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-CX-86801128,Zeytinyağı,Günışığı,Temel gıda,Yağ,236.02,1 L,212,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-YC-98262045,Sütlü Çikolata,Doğa Sepeti,Atıştırmalık,Çikolata,50.01,80 g,61,True,"[""süt"", ""soya""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-VJ-53315869,Makarna,Doğa Sepeti,Temel gıda,Makarna,23.13,500 g,224,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-ZQ-32260256,Salatalık,Günışığı,Meyve ve sebze,Sebze,37.99,1 kg,20,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-MD-34216073,Ton Balığı,Anadolu Bahçesi,Konserve ve sos,Konserve,57.02,160 g,124,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-RE-54330365,Fındıklı Gofret,Günışığı,Atıştırmalık,Bisküvi ve gofret,39.69,100 g,250,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-QL-45868501,Domates Salçası,Günışığı,Konserve ve sos,Sos,54.83,830 g,196,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-BM-94019655,Yulaf Ezmesi,Bereket Durağı,Kahvaltılık,Tahıl,53.11,500 g,168,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-AH-81693406,Zeytinyağı,Anadolu Bahçesi,Temel gıda,Yağ,248.4,1 L,140,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-QH-83561595,Yulaf Ezmesi,Sofra Yolu,Kahvaltılık,Tahıl,54.21,500 g,135,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-IM-48465648,Ayçiçek Yağı,Yeşil Hasat,Temel gıda,Yağ,106.14,1 L,108,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-AT-66299468,Tam Buğday Ekmeği,Mavi Harman,Fırın,Ekmek,39.49,500 g,237,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-CR-43699577,Domates,Günışığı,Meyve ve sebze,Sebze,51.09,1 kg,186,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-VF-38721489,Muz,Anadolu Bahçesi,Meyve ve sebze,Meyve,59.96,1 kg,182,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-EN-34332003,Fındıklı Gofret,Yeşil Hasat,Atıştırmalık,Bisküvi ve gofret,31.97,100 g,171,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-PJ-17693676,Süt,Günışığı,Süt ve süt ürünleri,Süt,38.24,1 L,112,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-JP-01632870,Yulaf Ezmesi,Günışığı,Kahvaltılık,Tahıl,74.7,500 g,115,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-WC-17278895,Ton Balığı,Mavi Harman,Konserve ve sos,Konserve,58.1,160 g,57,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-QW-98687277,Yulaf Ezmesi,Anadolu Bahçesi,Kahvaltılık,Tahıl,51.39,500 g,5,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-TS-34873471,Yoğurt,Kent Ambarı,Süt ve süt ürünleri,Yoğurt,61.75,1 kg,58,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-OY-34558122,Pirinç,Bereket Durağı,Temel gıda,Bakliyat ve tahıl,68.15,1 kg,1,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-AD-23166587,Ton Balığı,Bereket Durağı,Konserve ve sos,Konserve,56.57,160 g,161,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-AW-36690967,Salatalık,Yeşil Hasat,Meyve ve sebze,Sebze,29.75,1 kg,17,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-OR-46688937,Yumurta,Doğa Sepeti,Temel gıda,Yumurta,86.94,10 adet,220,True,"[""yumurta""]","[""glutensiz""]",synthetic
+SKU-IN-67065627,Süt,Mavi Harman,Süt ve süt ürünleri,Süt,33.2,1 L,131,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-ID-80699016,Makarna,Kent Ambarı,Temel gıda,Makarna,25.4,500 g,171,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-VW-20465375,Ton Balığı,Doğa Sepeti,Konserve ve sos,Konserve,69.25,160 g,138,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-DW-64641708,Fındıklı Gofret,Sofra Yolu,Atıştırmalık,Bisküvi ve gofret,29.22,100 g,239,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-JP-31003309,Mısır Gevreği,Günışığı,Kahvaltılık,Tahıl,88.58,350 g,147,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-KM-27193745,Fındıklı Gofret,Mavi Harman,Atıştırmalık,Bisküvi ve gofret,34.43,100 g,200,True,"[""gluten"", ""süt"", ""soya"", ""fındık""]","[""vejetaryen""]",synthetic
+SKU-KR-91241904,Elma,Günışığı,Meyve ve sebze,Meyve,39.5,1 kg,104,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-RM-66319314,Sütlü Çikolata,Günışığı,Atıştırmalık,Çikolata,38.08,80 g,24,True,"[""süt"", ""soya""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-GP-19058651,Beyaz Peynir,Bereket Durağı,Süt ve süt ürünleri,Peynir,126.1,500 g,90,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-TJ-50671657,Mısır Gevreği,Bereket Durağı,Kahvaltılık,Tahıl,73.31,350 g,119,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-BU-62849877,Bitter Çikolata,Günışığı,Atıştırmalık,Çikolata,54.68,80 g,13,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-WD-94531473,Elma,Sofra Yolu,Meyve ve sebze,Meyve,43.02,1 kg,165,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-FN-99650752,Bitter Çikolata,Kent Ambarı,Atıştırmalık,Çikolata,38.84,80 g,103,True,"[""soya""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-HM-54549480,Makarna,Günışığı,Temel gıda,Makarna,31.58,500 g,204,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-CY-13678377,Kırmızı Mercimek,Anadolu Bahçesi,Temel gıda,Bakliyat ve tahıl,61.76,1 kg,63,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-XE-01436349,Yoğurt,Günışığı,Süt ve süt ürünleri,Yoğurt,51.4,1 kg,137,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-RT-88568557,Tam Buğday Ekmeği,Günışığı,Fırın,Ekmek,32.06,500 g,108,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-MN-43135182,Domates,Anadolu Bahçesi,Meyve ve sebze,Sebze,43.25,1 kg,118,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-SO-74989413,Yoğurt,Yeşil Hasat,Süt ve süt ürünleri,Yoğurt,52.92,1 kg,236,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-DJ-52408240,Makarna,Yeşil Hasat,Temel gıda,Makarna,23.35,500 g,206,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-EC-42710947,Ton Balığı,Yeşil Hasat,Konserve ve sos,Konserve,80.76,160 g,140,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-FE-52047116,Domates Salçası,Yeşil Hasat,Konserve ve sos,Sos,40.51,830 g,166,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-HJ-90229413,Elma,Kent Ambarı,Meyve ve sebze,Meyve,48.74,1 kg,214,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-CT-69993867,Tavuk Göğsü,Mavi Harman,Et ve tavuk,Tavuk,152.46,1 kg,23,True,[],"[""glutensiz""]",synthetic
+SKU-WN-96499091,Kırmızı Mercimek,Mavi Harman,Temel gıda,Bakliyat ve tahıl,63.28,1 kg,217,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-KA-34123281,Muz,Sofra Yolu,Meyve ve sebze,Meyve,48.94,1 kg,104,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-TS-67974034,Beyaz Peynir,Doğa Sepeti,Süt ve süt ürünleri,Peynir,117.13,500 g,54,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-IO-71349361,Kırmızı Mercimek,Yeşil Hasat,Temel gıda,Bakliyat ve tahıl,61.83,1 kg,231,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-VK-24210249,Tavuk Göğsü,Doğa Sepeti,Et ve tavuk,Tavuk,156.19,1 kg,97,True,[],"[""glutensiz""]",synthetic
+SKU-IF-47174648,Ton Balığı,Sofra Yolu,Konserve ve sos,Konserve,54.47,160 g,99,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-BF-71906594,Tam Buğday Ekmeği,Yeşil Hasat,Fırın,Ekmek,29.42,500 g,200,True,"[""gluten""]","[""vegan"", ""vejetaryen""]",synthetic
+SKU-EH-39904902,Tavuk Göğsü,Günışığı,Et ve tavuk,Tavuk,217.98,1 kg,73,True,[],"[""glutensiz""]",synthetic
+SKU-WA-74296717,Ton Balığı,Günışığı,Konserve ve sos,Konserve,67.34,160 g,245,True,"[""balık""]","[""glutensiz""]",synthetic
+SKU-QZ-55125674,Pirinç,Doğa Sepeti,Temel gıda,Bakliyat ve tahıl,72.24,1 kg,200,True,[],"[""vegan"", ""vejetaryen"", ""glutensiz""]",synthetic
+SKU-XZ-80715451,Kaşar Peyniri,Mavi Harman,Süt ve süt ürünleri,Peynir,152.26,400 g,183,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-XN-80876038,Kaşar Peyniri,Anadolu Bahçesi,Süt ve süt ürünleri,Peynir,147.76,400 g,48,True,"[""süt""]","[""vejetaryen"", ""glutensiz""]",synthetic
+SKU-CS-77034824,Ton Balığı,Kent Ambarı,Konserve ve sos,Konserve,63.48,160 g,247,True,"[""balık""]","[""glutensiz""]",synthetic
