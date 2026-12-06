@@ -140,6 +140,15 @@ menüsünden PDF olarak kaydedebilirsiniz. Akış ana sayfa/katalogtan başlayı
 widget, sepet aktarımı ve fiyat/stok hata senaryolarıyla devam eder. Canlı demo
 için önce servisleri, `.env` değerlerini ve IKWIW bağlantısını doğrulayın.
 
+## Proje adımları sorumluluk grafiği
+
+Çubuk uzunluğu kapsanan adım sayısını gösterir:
+
+```text
+1–7   Osman   [#######]
+8–15  Mustafa [########]
+```
+
 ## Testler
 
 ```powershell
