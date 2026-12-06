@@ -1,0 +1,357 @@
+{
+  "info": {
+    "_postman_id": "8c2f5421-403a-4f90-b6e5-5ce2f7a04d84",
+    "name": "Akilli Alisveris - E2E ve Hata Senaryolari",
+    "description": "Catalog, widget, Host Backend cart, checkout and conflict scenarios. Run requests in order with the Postman Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "storefrontBaseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "hostBackendBaseUrl", "value": "http://127.0.0.1:8001" },
+    { "key": "sku", "value": "" },
+    { "key": "searchTerm", "value": "" },
+    { "key": "price", "value": "" },
+    { "key": "initialStock", "value": "" },
+    { "key": "cartId", "value": "" },
+    { "key": "checkoutId", "value": "" },
+    { "key": "stalePrice", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Catalog | select an available product",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/products?limit=100"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product catalog responds successfully', function () { pm.response.to.have.status(200); });",
+              "const products = pm.response.json();",
+              "const selected = products.find(function (product) { return product.price && product.stock && Number(product.stock.quantity) >= 2 && Number(product.stock.quantity) < 100; });",
+              "pm.test('A product with price and testable stock is available', function () { pm.expect(selected, 'product with stock 2..99').to.exist; });",
+              "if (selected) {",
+              "  pm.collectionVariables.set('sku', selected.sku);",
+              "  pm.collectionVariables.set('searchTerm', selected.name);",
+              "  pm.collectionVariables.set('price', String(selected.price.amount));",
+              "  pm.collectionVariables.set('initialStock', String(selected.stock.quantity));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog | search selected product",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/products/search?q={{searchTerm}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Search responds successfully', function () { pm.response.to.have.status(200); });",
+              "const products = pm.response.json();",
+              "pm.test('Search includes the selected product', function () { pm.expect(products.some(function (product) { return product.sku === pm.collectionVariables.get('sku'); })).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog | read product price",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/products/{{sku}}/price"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Price endpoint responds successfully', function () { pm.response.to.have.status(200); });",
+              "pm.test('Price matches the catalog entry', function () { pm.expect(String(pm.response.json().amount)).to.eql(pm.collectionVariables.get('price')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog | read product stock",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/products/{{sku}}/stock"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Stock endpoint responds successfully', function () { pm.response.to.have.status(200); });",
+              "pm.test('Stock matches the selected catalog entry', function () { pm.expect(String(pm.response.json().quantity)).to.eql(pm.collectionVariables.get('initialStock')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Widget | query recommendations",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{{searchTerm}}\",\"locale\":\"tr-TR\",\"context\":{\"page\":\"/postman\",\"category_id\":null}}"
+        },
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/widget/query"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Widget returns a response or an explicit upstream availability error', function () { pm.expect([200, 201, 202, 502, 503, 504]).to.include(pm.response.code); });",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const body = pm.response.json();",
+              "  pm.test('Successful widget response is JSON', function () { pm.expect(body).to.exist; });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Host Backend | reject invalid widget API key",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "invalid-postman-test-key" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"test\"}"
+        },
+        "url": {
+          "raw": "{{hostBackendBaseUrl}}/widget/query"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid API key is rejected', function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Host Backend | create cart",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{hostBackendBaseUrl}}/api/v1/carts"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cart is created', function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('cartId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Host Backend | add selected product to cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\":\"{{sku}}\",\"quantity\":1}"
+        },
+        "url": {
+          "raw": "{{hostBackendBaseUrl}}/api/v1/carts/{{cartId}}/items"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product is added to the cart', function () { pm.response.to.have.status(200); });",
+              "const cart = pm.response.json();",
+              "pm.test('Cart total is calculated from its item price', function () { pm.expect(Number(cart.total)).to.eql(Number(pm.collectionVariables.get('price'))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Host Backend | confirm cart",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{hostBackendBaseUrl}}/api/v1/carts/{{cartId}}/confirm"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cart is confirmed', function () { pm.response.to.have.status(200); });",
+              "pm.test('Confirmation updates cart status', function () { pm.expect(pm.response.json().status).to.eql('confirmed'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Storefront | checkout transfers successfully",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('checkoutId', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Storefront checkout is accepted by Host Backend', function () { pm.response.to.have.status(200); });",
+              "const result = pm.response.json();",
+              "pm.test('Checkout is confirmed with the selected item', function () { pm.expect(result.status).to.eql('confirmed'); pm.expect(result.items[0].sku).to.eql(pm.collectionVariables.get('sku')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"checkout_id\":\"{{checkoutId}}\",\"items\":[{\"sku\":\"{{sku}}\",\"quantity\":1,\"expected_unit_price\":\"{{price}}\"}]}"
+        },
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/host-carts/checkout"
+        }
+      }
+    },
+    {
+      "name": "Storefront | reject insufficient stock",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('checkoutId', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Insufficient stock is reported as a conflict', function () { pm.response.to.have.status(409); });",
+              "pm.test('Conflict identifies the unavailable product', function () { pm.expect(pm.response.json().detail.sku).to.eql(pm.collectionVariables.get('sku')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"checkout_id\":\"{{checkoutId}}\",\"items\":[{\"sku\":\"{{sku}}\",\"quantity\":100,\"expected_unit_price\":\"{{price}}\"}]}"
+        },
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/host-carts/checkout"
+        }
+      }
+    },
+    {
+      "name": "Storefront | reject changed price",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('checkoutId', pm.variables.replaceIn('{{$guid}}'));",
+              "pm.collectionVariables.set('stalePrice', (Number(pm.collectionVariables.get('price')) + 1).toFixed(2));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Changed price is reported as a conflict', function () { pm.response.to.have.status(409); });",
+              "pm.test('Conflict contains the current price', function () { pm.expect(pm.response.json().detail.current_price).to.eql(pm.collectionVariables.get('price')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"checkout_id\":\"{{checkoutId}}\",\"items\":[{\"sku\":\"{{sku}}\",\"quantity\":1,\"expected_unit_price\":\"{{stalePrice}}\"}]}"
+        },
+        "url": {
+          "raw": "{{storefrontBaseUrl}}/api/v1/host-carts/checkout"
+        }
+      }
+    }
+  ]
+}

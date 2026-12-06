@@ -132,8 +132,31 @@ Migration oluşturmak için:
 alembic revision --autogenerate -m "describe catalog change"
 ```
 
+## Demo sunumu
+
+Sunum dosyasını [demo/index.html](./demo/index.html) olarak açın. Ok tuşları,
+PageUp/PageDown veya ekrandaki düğmelerle slaytlar arasında ilerleyin; yazdır
+menüsünden PDF olarak kaydedebilirsiniz. Akış ana sayfa/katalogtan başlayıp
+widget, sepet aktarımı ve fiyat/stok hata senaryolarıyla devam eder. Canlı demo
+için önce servisleri, `.env` değerlerini ve IKWIW bağlantısını doğrulayın.
+
 ## Testler
 
 ```powershell
-python -m unittest discover -s tests
+python -m pip install -r requirements-dev.txt
+pytest
 ```
+
+Pytest hem mevcut birim testlerini hem de `tests/test_e2e.py` içindeki katalog,
+widget, Host Backend, checkout ve hata senaryolarını çalıştırır. Testler kalıcı
+veritabanına bağlanmadan SQLite bellek veritabanı kullanır.
+
+Postman testleri için `postman/akilli-alisveris.postman_collection.json`
+koleksiyonunu içe aktarın ve Collection Runner'da istekleri sırasıyla çalıştırın.
+Koleksiyon değişkenlerindeki `storefrontBaseUrl` ve `hostBackendBaseUrl`
+değerlerini kendi ortamınıza göre düzenleyin. Geçersiz anahtar testi için Host
+Backend'de `HOST_API_KEY` tanımlı olmalıdır. Docker Compose Host Backend portunu
+host'a açmaz; doğrudan Host Backend istekleri için yerelde `uvicorn
+host_backend.main:app --host 127.0.0.1 --port 8001` çalıştırın. Widget testi,
+IKWIW yapılandırılmışsa başarılı yanıtı; yapılandırılmamış veya erişilemezse
+beklenen 502/503/504 yanıtlarını kabul eder.
