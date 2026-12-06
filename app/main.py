@@ -1,6 +1,11 @@
+import json
+import logging
+import os
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+import httpx
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import Select, or_, select
 from sqlalchemy.orm import Session, selectinload
@@ -8,12 +13,16 @@ from sqlalchemy.orm import Session, selectinload
 from app.database import get_session
 from app.models import Category, Price, Product, Stock
 from app.schemas import CategoryRead, PriceRead, ProductRead, StockRead
+from host_backend.cart_schemas import CheckoutCartRequest
 
+logger = logging.getLogger(__name__)
 app = FastAPI(
     title="Akıllı Alışveriş Katalog API",
     description="Ürün, fiyat, stok ve kategori sorgulama servisi.",
     version="1.0.0",
 )
+
+MAX_WIDGET_REQUEST_BYTES = 1_000_000
 
 
 def product_query() -> Select:
@@ -163,6 +172,100 @@ def get_product_stock(sku: str, session: Session = Depends(get_session)) -> Stoc
 def list_categories(session: Session = Depends(get_session)) -> list[CategoryRead]:
     categories = session.scalars(select(Category).order_by(Category.name)).all()
     return [CategoryRead.model_validate(category) for category in categories]
+
+
+@app.post("/api/v1/widget/query", tags=["widget"])
+async def query_widget(request: Request) -> Response:
+    content_type = request.headers.get("content-type", "").split(";", maxsplit=1)[0].lower()
+    if content_type != "application/json":
+        raise HTTPException(status_code=415, detail="Widget yalnızca JSON gönderebilir.")
+
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            declared_length = int(content_length)
+        except ValueError as error:
+            raise HTTPException(status_code=400, detail="Content-Length geçersiz.") from error
+        if declared_length < 0:
+            raise HTTPException(status_code=400, detail="Content-Length geçersiz.")
+        if declared_length > MAX_WIDGET_REQUEST_BYTES:
+            raise HTTPException(status_code=413, detail="Widget isteği izin verilen boyutu aşıyor.")
+
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > MAX_WIDGET_REQUEST_BYTES:
+            raise HTTPException(status_code=413, detail="Widget isteği izin verilen boyutu aşıyor.")
+        body.extend(chunk)
+    try:
+        payload = json.loads(body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise HTTPException(status_code=400, detail="Widget isteği geçerli JSON olmalıdır.") from error
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Widget isteği JSON nesnesi olmalıdır.")
+
+    host_backend_url = os.getenv("HOST_BACKEND_URL", "http://127.0.0.1:8001").rstrip("/")
+    host_api_key = os.getenv("HOST_API_KEY")
+    if not host_api_key:
+        raise HTTPException(status_code=503, detail="Host API anahtarı yapılandırılmamış.")
+
+    try:
+        async with httpx.AsyncClient(timeout=25.0) as client:
+            upstream_response = await client.post(
+                f"{host_backend_url}/widget/query",
+                json=payload,
+                headers={"X-API-Key": host_api_key},
+            )
+    except httpx.TimeoutException as error:
+        logger.error("Host backend widget isteği zaman aşımına uğradı.")
+        raise HTTPException(status_code=504, detail="Öneri servisi yanıt vermedi.") from error
+    except httpx.RequestError as error:
+        logger.error("Host backend bağlantı hatası: %s", type(error).__name__)
+        raise HTTPException(status_code=502, detail="Öneri servisine bağlanılamadı.") from error
+
+    response_headers = {}
+    response_content_type = upstream_response.headers.get("content-type")
+    if response_content_type:
+        response_headers["content-type"] = response_content_type
+    return Response(
+        content=upstream_response.content,
+        status_code=upstream_response.status_code,
+        headers=response_headers,
+    )
+
+
+@app.post("/api/v1/host-carts/checkout", tags=["host carts"])
+async def checkout_host_cart(checkout: CheckoutCartRequest) -> Response:
+    host_backend_url = os.getenv("HOST_BACKEND_URL", "http://127.0.0.1:8001").rstrip("/")
+    host_api_key = os.getenv("HOST_API_KEY")
+    if not host_api_key:
+        raise HTTPException(status_code=503, detail="Host API anahtarı yapılandırılmamış.")
+
+    try:
+        async with httpx.AsyncClient(timeout=35.0) as client:
+            upstream_response = await client.post(
+                f"{host_backend_url}/api/v1/carts/checkout",
+                json=checkout.model_dump(mode="json"),
+                headers={"X-API-Key": host_api_key},
+            )
+    except httpx.TimeoutException as error:
+        logger.error("Host backend sepet onayı zaman aşımına uğradı.")
+        raise HTTPException(
+            status_code=504,
+            detail="Sepet onayının sonucu doğrulanamadı. Aynı işlem anahtarıyla yeniden deneyin.",
+        ) from error
+    except httpx.RequestError as error:
+        logger.error("Host backend sepet bağlantı hatası: %s", type(error).__name__)
+        raise HTTPException(status_code=502, detail="Sepet onay servisine bağlanılamadı.") from error
+
+    response_headers = {}
+    response_content_type = upstream_response.headers.get("content-type")
+    if response_content_type:
+        response_headers["content-type"] = response_content_type
+    return Response(
+        content=upstream_response.content,
+        status_code=upstream_response.status_code,
+        headers=response_headers,
+    )
 
 
 @app.get(

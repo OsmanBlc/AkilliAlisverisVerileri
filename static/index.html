@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=3">
-    <script src="/app.js?v=3" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=5">
+    <script src="/app.js?v=5" defer></script>
   </head>
   <body>
     <div class="announcement">
@@ -114,9 +114,39 @@
       <span class="section-kicker">ALIŞVERİŞ ÇANTAN</span>
       <h2 class="cart-title" id="cart-title">Sepetin <span id="cart-item-count"></span></h2>
       <div class="cart-items" id="cart-items"></div>
+      <section class="cart-receipt" id="cart-receipt" aria-live="polite" hidden></section>
       <div class="cart-summary"><span>Ara toplam</span><strong id="cart-total">₺0,00</strong></div>
       <p class="cart-footnote">Teslimat ve diğer bilgiler sonraki adımda hesaplanır.</p>
+      <button class="cart-confirm-button" id="cart-confirm" type="button" disabled>Sepeti onayla</button>
+      <button class="cart-retry-button" id="cart-retry" type="button" hidden>Tekrar dene</button>
+      <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
     </dialog>
+    <button class="widget-launcher" id="widget-launcher" type="button" aria-expanded="false" aria-controls="recommendation-widget">
+      <span class="widget-launcher-icon" aria-hidden="true">✳</span>
+      <span>İyi öneriler</span>
+    </button>
+    <section class="recommendation-widget" id="recommendation-widget" aria-labelledby="widget-title" hidden>
+      <header class="widget-header">
+        <div class="widget-avatar" aria-hidden="true">✳</div>
+        <div><h2 id="widget-title">İyi öneriler</h2><p>Alışverişine birlikte bakalım</p></div>
+        <button class="widget-close" id="widget-close" type="button" aria-label="Öneri asistanını kapat">×</button>
+      </header>
+      <div class="widget-messages" id="widget-messages" role="log" aria-live="polite">
+        <div class="widget-message assistant-message">
+          <p>Merhaba! Bugün ne arıyorsun? Sana uygun ürünleri bulmana yardımcı olayım.</p>
+          <div class="widget-suggestions">
+            <button type="button" data-widget-prompt="Kahvaltı için öneriler">Kahvaltı önerileri</button>
+            <button type="button" data-widget-prompt="Sağlıklı atıştırmalık öner">Sağlıklı atıştırmalıklar</button>
+          </div>
+        </div>
+      </div>
+      <form class="widget-form" id="widget-form">
+        <label class="sr-only" for="widget-input">Ne aradığını yaz</label>
+        <input id="widget-input" name="query" type="text" maxlength="500" placeholder="Ne arıyorsun?" autocomplete="off" required>
+        <button type="submit" aria-label="Mesajı gönder">↑</button>
+      </form>
+      <p class="widget-disclaimer">Öneriler IKWIW tarafından hazırlanır.</p>
+    </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

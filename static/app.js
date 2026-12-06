@@ -4,9 +4,13 @@ const state = {
   categories: [],
   activeCategoryId: null,
   cart: [],
+  widgetBusy: false,
+  checkoutBusy: false,
+  checkoutReceipt: null,
 };
 
 const CART_STORAGE_KEY = "iyi-sepet-cart-v1";
+const CHECKOUT_STORAGE_KEY = "iyi-sepet-checkout-v1";
 const categoryIcons = ["🥛", "🥦", "🍞", "🥫", "🍫", "🥣", "🍎", "🍗", "🧺"];
 const productIcons = {
   süt: "🥛",
@@ -37,6 +41,8 @@ const categoryList = document.querySelector("#category-list");
 const emptyState = document.querySelector("#empty-state");
 const dialog = document.querySelector("#product-dialog");
 const detail = document.querySelector("#product-detail");
+const widget = document.querySelector("#recommendation-widget");
+const widgetMessages = document.querySelector("#widget-messages");
 let searchController;
 let searchTimeoutId;
 
@@ -287,6 +293,10 @@ function renderCart() {
   }).format(total);
 
   const cartItems = document.querySelector("#cart-items");
+  renderCheckoutReceipt();
+  const confirmButton = document.querySelector("#cart-confirm");
+  confirmButton.disabled = !state.cart.length || state.checkoutBusy;
+  confirmButton.textContent = state.checkoutBusy ? "Sepet gönderiliyor…" : "Sepeti onayla";
   if (!state.cart.length) {
     cartItems.innerHTML = `<div class="cart-empty"><span aria-hidden="true">🧺</span><p>Sepetin henüz boş.</p><small>İyi gelen bir şeyler ekleyelim.</small></div>`;
     return;
@@ -312,6 +322,10 @@ function renderCart() {
 }
 
 function addToCart(sku) {
+  if (state.checkoutBusy) {
+    showToast("Sepet onaylanırken değişiklik yapılamaz.");
+    return;
+  }
   const product = cartProduct(sku);
   if (!product?.stock || product.stock.quantity < 1) {
     showToast("Bu ürün şu anda stokta yok.");
@@ -327,12 +341,20 @@ function addToCart(sku) {
   } else {
     state.cart.push({ sku, quantity: 1 });
   }
+  state.checkoutReceipt = null;
+  document.querySelector("#cart-receipt").hidden = true;
+  setCartStatus("");
+  setCheckoutRetryVisible(false);
   persistCart();
   renderCart();
   showToast(`${product.name} sepete eklendi.`);
 }
 
 function updateCartItem(sku, action) {
+  if (state.checkoutBusy) {
+    showToast("Sepet onaylanırken değişiklik yapılamaz.");
+    return;
+  }
   const item = state.cart.find((entry) => entry.sku === sku);
   if (!item) return;
   if (action === "remove") {
@@ -348,8 +370,327 @@ function updateCartItem(sku, action) {
       showToast("Stoktaki ürün adedine ulaştın.");
     }
   }
+  state.checkoutReceipt = null;
+  document.querySelector("#cart-receipt").hidden = true;
+  setCartStatus("");
+  setCheckoutRetryVisible(false);
   persistCart();
   renderCart();
+}
+
+function renderCheckoutReceipt() {
+  const receipt = document.querySelector("#cart-receipt");
+  const confirmation = state.checkoutReceipt;
+  receipt.hidden = !confirmation;
+  if (!confirmation) {
+    receipt.replaceChildren();
+    return;
+  }
+  receipt.innerHTML = `
+    <h3>Sepet onaylandı</h3>
+    <p class="receipt-id">Onay numarası: ${escapeHtml(confirmation.id)}</p>
+    <ul>${confirmation.items.map((item) => `
+      <li><span>${escapeHtml(item.name)} × ${item.quantity}</span>
+      <strong>${escapeHtml(formatPrice({ amount: item.subtotal, currency: "TRY" }))}</strong></li>
+    `).join("")}</ul>
+    <div class="receipt-total"><span>Onaylanan toplam</span>
+    <strong>${escapeHtml(formatPrice({ amount: confirmation.total, currency: "TRY" }))}</strong></div>`;
+}
+
+function checkoutFingerprint() {
+  return JSON.stringify(state.cart.map((item) => {
+    const product = cartProduct(item.sku);
+    return {
+      sku: item.sku,
+      quantity: item.quantity,
+      expected_unit_price: product?.price?.amount ?? null,
+    };
+  }).sort((left, right) => left.sku.localeCompare(right.sku)));
+}
+
+function createCheckoutId() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function getCheckoutId(fingerprint) {
+  const saved = localStorage.getItem(CHECKOUT_STORAGE_KEY);
+  if (saved) {
+    try {
+      const checkout = JSON.parse(saved);
+      if (checkout.fingerprint === fingerprint && checkout.id) return checkout.id;
+    } catch (error) {
+      showToast("Önceki onay anahtarı okunamadı; yeni bir anahtar oluşturulacak.");
+    }
+  }
+  const id = createCheckoutId();
+  localStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify({ id, fingerprint }));
+  return id;
+}
+
+function setCartStatus(message, kind = "") {
+  const status = document.querySelector("#cart-status");
+  status.textContent = message;
+  status.className = `cart-status ${kind}`.trim();
+}
+
+function setCheckoutRetryVisible(visible) {
+  document.querySelector("#cart-retry").hidden = !visible;
+}
+
+function checkoutErrorMessage(detail) {
+  if (typeof detail === "string") return detail;
+  if (detail && typeof detail.message === "string") return detail.message;
+  return detail ? JSON.stringify(detail) : "Sepet onaylanamadı.";
+}
+
+function describeCheckoutConflict(detail) {
+  if (!detail || typeof detail !== "object") {
+    return { message: checkoutErrorMessage(detail), retry: false };
+  }
+
+  const priceChanges = detail.price_changes
+    || (detail.sku && detail.current_price !== undefined ? [detail] : []);
+  if (priceChanges.length) {
+    const messages = priceChanges.map((change) => {
+      const product = cartProduct(change.sku);
+      if (product?.price) product.price.amount = change.current_price;
+      const name = product?.name || change.sku;
+      return `${name}: ${formatPrice({ amount: change.current_price, currency: product?.price?.currency || "TRY" })}`;
+    });
+    return {
+      message: `Fiyat değişti. Güncel fiyat: ${messages.join(", ")}. Sepet toplamını kontrol edip tekrar deneyin.`,
+      retry: true,
+    };
+  }
+
+  if (detail.sku && Number.isInteger(detail.available)) {
+    const product = cartProduct(detail.sku);
+    if (product?.stock) product.stock.quantity = detail.available;
+    const name = product?.name || detail.sku;
+    return {
+      message: `${name} için stok güncellendi: ${detail.available} adet mevcut, sepette ${detail.requested} adet isteniyor. Miktarı düzenleyip tekrar deneyin.`,
+      retry: true,
+    };
+  }
+
+  const message = checkoutErrorMessage(detail);
+  if (message.includes("fiyat")) {
+    return { message: `${message} Sepet fiyatlarını kontrol edip tekrar deneyin.`, retry: true };
+  }
+  if (message.includes("stok")) {
+    return { message: `${message} Sepetteki miktarları kontrol edip tekrar deneyin.`, retry: true };
+  }
+  return { message, retry: false };
+}
+
+function isConfirmedCheckout(result, checkoutId, requestedItems) {
+  if (
+    !result
+    || result.id !== checkoutId
+    || result.status !== "confirmed"
+    || !Array.isArray(result.items)
+    || result.items.length !== requestedItems.length
+  ) return false;
+  const confirmedItems = new Map(result.items.map((item) => [item.sku, item.quantity]));
+  return requestedItems.every((item) => confirmedItems.get(item.sku) === item.quantity);
+}
+
+async function confirmCart() {
+  if (state.checkoutBusy || !state.cart.length) return;
+  let checkoutId;
+  let requestedItems;
+  try {
+    requestedItems = state.cart.map((item) => {
+      const product = cartProduct(item.sku);
+      if (!product?.price) throw new Error(`${item.sku} için fiyat bilgisi bulunamadı.`);
+      return {
+        sku: item.sku,
+        quantity: item.quantity,
+        expected_unit_price: product.price.amount,
+      };
+    });
+    checkoutId = getCheckoutId(checkoutFingerprint());
+  } catch (error) {
+    setCartStatus(error.message || "Sepet onay için hazırlanamadı.", "error");
+    return;
+  }
+
+  state.checkoutBusy = true;
+  setCheckoutRetryVisible(false);
+  setCartStatus("Sepet Host Backend'e gönderiliyor…");
+  renderCart();
+  try {
+    const response = await fetch("/api/v1/host-carts/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ checkout_id: checkoutId, items: requestedItems }),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) {
+      const error = new Error(checkoutErrorMessage(result?.detail));
+      error.status = response.status;
+      error.detail = result?.detail;
+      throw error;
+    }
+    if (!isConfirmedCheckout(result, checkoutId, requestedItems)) {
+      const error = new Error("Host Backend yanıtı sepet onayını doğrulamıyor; sepet korunuyor.");
+      error.retry = true;
+      throw error;
+    }
+
+    for (const item of result.items) {
+      const product = cartProduct(item.sku);
+      if (product?.stock && Number.isInteger(item.stock)) {
+        product.stock.quantity = item.stock;
+      }
+    }
+    state.checkoutReceipt = {
+      id: result.id,
+      items: result.items.map((item) => ({
+        ...item,
+        name: item.name || cartProduct(item.sku)?.name || item.sku,
+      })),
+      total: result.total,
+    };
+    state.cart = [];
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+      localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+      setCartStatus("Sepet Host Backend'e aktarıldı ve onaylandı.", "success");
+    } catch (error) {
+      setCartStatus(
+        "Sepet onaylandı; ancak tarayıcı sepeti temizleyemedi. Sayfayı yenileyip aynı sepeti tekrar onaylayarak güvenle doğrulayın.",
+        "error",
+      );
+    }
+    renderCart();
+    renderProducts();
+  } catch (error) {
+    if (error.status === 409) {
+      const conflict = describeCheckoutConflict(error.detail);
+      renderCart();
+      renderProducts();
+      setCartStatus(conflict.message, "error");
+      setCheckoutRetryVisible(conflict.retry);
+    } else {
+      const networkError = error instanceof TypeError;
+      const retryable = networkError || error.status >= 500 || error.retry === true;
+      const message = networkError
+        ? "Host Backend'e bağlantı kurulamadı. Sepet korunuyor; yeniden deneyebilirsiniz."
+        : retryable
+          ? `${error.message} Sepet korunuyor; aynı onayı tekrar deneyebilirsiniz.`
+          : error.message || "Sepet gönderilirken bir hata oluştu.";
+      setCartStatus(message, "error");
+      setCheckoutRetryVisible(retryable);
+    }
+  } finally {
+    state.checkoutBusy = false;
+    renderCart();
+  }
+}
+
+function widgetProducts(payload) {
+  const response = payload && typeof payload === "object" ? payload : {};
+  const candidates = Array.isArray(response)
+    ? response
+    : response.recommendations || response.products || response.items || response.data?.recommendations || [];
+  if (!Array.isArray(candidates)) return [];
+
+  return candidates.map((candidate) => {
+    if (!candidate || typeof candidate !== "object") return null;
+    const sku = candidate.sku || candidate.product_sku || candidate.product?.sku;
+    const name = candidate.name || candidate.title || candidate.product_name || candidate.product?.name;
+    return state.catalogProducts.find((product) => (
+      (sku && product.sku === sku)
+      || (name && product.name.toLocaleLowerCase("tr-TR") === String(name).toLocaleLowerCase("tr-TR"))
+    ));
+  }).filter((product, index, products) => (
+    product && products.findIndex((item) => item?.sku === product.sku) === index
+  )).slice(0, 4);
+}
+
+function appendWidgetMessage(message, className) {
+  const element = document.createElement("div");
+  element.className = `widget-message ${className}`;
+  const text = document.createElement("p");
+  text.textContent = message;
+  element.append(text);
+  widgetMessages.append(element);
+  return element;
+}
+
+function renderWidgetRecommendations(container, payload) {
+  const products = widgetProducts(payload);
+  if (!products.length) return;
+  const list = document.createElement("div");
+  list.className = "widget-product-list";
+  list.innerHTML = products.map((product) => {
+    const inStock = product.stock && product.stock.quantity > 0;
+    return `
+      <article class="widget-product">
+        <span class="widget-product-icon" aria-hidden="true">${productIcon(product)}</span>
+        <div class="widget-product-info">
+          <strong>${escapeHtml(product.name)}</strong>
+          <small>${escapeHtml(formatPrice(product.price))} · ${escapeHtml(product.unit)}</small>
+        </div>
+        <button class="widget-product-detail" type="button" data-widget-product="${escapeHtml(product.sku)}" aria-label="${escapeHtml(product.name)} ürününü incele">›</button>
+        <button class="widget-product-add" type="button" data-widget-add="${escapeHtml(product.sku)}" aria-label="${escapeHtml(product.name)} sepete ekle" ${inStock ? "" : "disabled"}>+</button>
+      </article>`;
+  }).join("");
+  container.append(list);
+}
+
+async function submitWidgetQuery(query) {
+  if (state.widgetBusy) return;
+  state.widgetBusy = true;
+  const input = document.querySelector("#widget-input");
+  const submitButton = document.querySelector("#widget-form button[type='submit']");
+  appendWidgetMessage(query, "user-message");
+  const pending = appendWidgetMessage("Sana uygun önerilere bakıyorum…", "assistant-message widget-pending");
+  widgetMessages.scrollTop = widgetMessages.scrollHeight;
+  input.disabled = true;
+  submitButton.disabled = true;
+  try {
+    const response = await fetch("/api/v1/widget/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        locale: "tr-TR",
+        context: {
+          page: window.location.pathname + window.location.hash,
+          category_id: state.activeCategoryId,
+        },
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message = result.detail || "Öneriler şu anda alınamıyor.";
+      throw new Error(message);
+    }
+
+    pending.classList.remove("widget-pending");
+    pending.querySelector("p").textContent = result.answer
+      || result.message
+      || result.response
+      || result.text
+      || "İşte sana uygun öneriler:";
+    renderWidgetRecommendations(pending, result);
+  } catch (error) {
+    pending.classList.remove("widget-pending");
+    pending.querySelector("p").textContent = error.message || "Öneriler yüklenirken bir sorun oluştu.";
+  } finally {
+    state.widgetBusy = false;
+    input.disabled = false;
+    submitButton.disabled = false;
+    input.focus();
+    widgetMessages.scrollTop = widgetMessages.scrollHeight;
+  }
 }
 
 let toastTimeout;
@@ -407,8 +748,46 @@ document.querySelector("#cart-close").addEventListener("click", () => cartDialog
 cartDialog.addEventListener("click", (event) => {
   if (event.target === cartDialog) cartDialog.close();
 });
+document.querySelector("#cart-confirm").addEventListener("click", confirmCart);
+document.querySelector("#cart-retry").addEventListener("click", confirmCart);
 document.querySelector("#sort-button").addEventListener("click", () => {
   showToast("Sıralama seçenekleri yakında burada.");
+});
+
+const widgetLauncher = document.querySelector("#widget-launcher");
+function setWidgetOpen(open) {
+  widget.hidden = !open;
+  widgetLauncher.setAttribute("aria-expanded", String(open));
+  if (open) document.querySelector("#widget-input").focus();
+  else widgetLauncher.focus();
+}
+
+widgetLauncher.addEventListener("click", () => setWidgetOpen(widget.hidden));
+document.querySelector("#widget-close").addEventListener("click", () => setWidgetOpen(false));
+document.querySelector("#widget-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#widget-input");
+  const query = input.value.trim();
+  if (!query) return;
+  input.value = "";
+  submitWidgetQuery(query);
+});
+widgetMessages.addEventListener("click", (event) => {
+  const prompt = event.target.closest("[data-widget-prompt]");
+  if (prompt) {
+    submitWidgetQuery(prompt.dataset.widgetPrompt);
+    return;
+  }
+  const addButton = event.target.closest("[data-widget-add]");
+  if (addButton) {
+    addToCart(addButton.dataset.widgetAdd);
+    return;
+  }
+  const detailButton = event.target.closest("[data-widget-product]");
+  if (detailButton) openProduct(detailButton.dataset.widgetProduct);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !widget.hidden) setWidgetOpen(false);
 });
 
 loadCatalog();

@@ -8,7 +8,12 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.database import get_session
 from app.models import HostCart, HostCartItem, Price, Product, Stock
-from host_backend.cart_schemas import AddCartItemRequest, CartItemRead, CartRead
+from host_backend.cart_schemas import (
+    AddCartItemRequest,
+    CartItemRead,
+    CartRead,
+    CheckoutCartRequest,
+)
 
 router = APIRouter(prefix="/api/v1/carts", tags=["host carts"])
 
@@ -101,6 +106,77 @@ def require_active_cart(cart: HostCart) -> None:
         raise HTTPException(status_code=409, detail="Onaylanmış sepet değiştirilemez.")
 
 
+def confirm_cart_in_transaction(session: Session, cart: HostCart) -> CartRead:
+    require_active_cart(cart)
+    if not cart.items:
+        raise HTTPException(status_code=409, detail="Boş sepet onaylanamaz.")
+
+    product_ids = sorted(item.product_id for item in cart.items)
+    locked_products = session.scalars(
+        select(Product)
+        .where(Product.id.in_(product_ids))
+        .order_by(Product.id)
+        .with_for_update()
+    ).all()
+    products_by_id = {product.id: product for product in locked_products}
+    current_stocks = {}
+    changes = []
+
+    for item in cart.items:
+        product = products_by_id.get(item.product_id)
+        if product is None:
+            raise HTTPException(status_code=409, detail="Sepetteki ürün artık mevcut değil.")
+        price = latest_price(session, product.id, lock=True)
+        stock = latest_stock(session, product.id, lock=True)
+        if price is None or stock is None:
+            raise HTTPException(
+                status_code=409,
+                detail=f"{product.sku} için fiyat veya stok bilgisi bulunamadı.",
+            )
+        current_stocks[product.id] = stock
+        if price.amount != item.unit_price:
+            changes.append(
+                {
+                    "sku": product.sku,
+                    "cart_price": str(item.unit_price),
+                    "current_price": str(price.amount),
+                }
+            )
+        if stock.quantity < item.quantity:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "message": "Sepetteki miktar mevcut stoğu aşıyor.",
+                    "sku": product.sku,
+                    "available": stock.quantity,
+                    "requested": item.quantity,
+                },
+            )
+
+    if changes:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "message": "Sepetteki ürün fiyatları değişti; lütfen sepeti kontrol edin.",
+                "price_changes": changes,
+            },
+        )
+
+    for item in cart.items:
+        stock = current_stocks[item.product_id]
+        session.add(
+            Stock(
+                product_id=item.product_id,
+                quantity=stock.quantity - item.quantity,
+                recorded_at=datetime.now(timezone.utc),
+            )
+        )
+    cart.status = "confirmed"
+    cart.updated_at = datetime.now(timezone.utc)
+    session.flush()
+    return cart_response(session, cart)
+
+
 @router.post("", response_model=CartRead, status_code=status.HTTP_201_CREATED)
 def create_cart(session: Session = Depends(get_session)) -> CartRead:
     with session.begin():
@@ -108,6 +184,91 @@ def create_cart(session: Session = Depends(get_session)) -> CartRead:
         session.add(cart)
         session.flush()
         result = cart_response(session, cart)
+    return result
+
+
+@router.post("/checkout", response_model=CartRead)
+def checkout_cart(
+    checkout: CheckoutCartRequest,
+    session: Session = Depends(get_session),
+) -> CartRead:
+    with session.begin():
+        existing_cart = session.scalar(
+            select(HostCart)
+            .where(HostCart.id == checkout.checkout_id)
+            .with_for_update()
+        )
+        if existing_cart is not None:
+            cart = get_cart(session, checkout.checkout_id)
+            existing_items = {
+                item.sku: (item.quantity, item.unit_price) for item in cart.items
+            }
+            requested_items = {
+                item.sku: (item.quantity, item.expected_unit_price)
+                for item in checkout.items
+            }
+            if cart.status != "confirmed" or existing_items != requested_items:
+                raise HTTPException(
+                    status_code=409,
+                    detail="Bu onay anahtarı farklı veya tamamlanmamış bir sepette kullanılmış.",
+                )
+            result = cart_response(session, cart)
+        else:
+            products = session.scalars(
+                select(Product)
+                .where(Product.sku.in_([item.sku for item in checkout.items]))
+                .order_by(Product.id)
+                .with_for_update()
+            ).all()
+            products_by_sku = {product.sku: product for product in products}
+            cart = HostCart(id=checkout.checkout_id)
+            session.add(cart)
+            session.flush()
+
+            for requested_item in checkout.items:
+                product = products_by_sku.get(requested_item.sku)
+                if product is None:
+                    raise HTTPException(
+                        status_code=404,
+                        detail=f"{requested_item.sku} kodlu ürün bulunamadı.",
+                    )
+                price = latest_price(session, product.id, lock=True)
+                stock = latest_stock(session, product.id, lock=True)
+                if price is None or stock is None:
+                    raise HTTPException(
+                        status_code=409,
+                        detail=f"{product.sku} için fiyat veya stok bilgisi bulunamadı.",
+                    )
+                if price.amount != requested_item.expected_unit_price:
+                    raise HTTPException(
+                        status_code=409,
+                        detail={
+                            "message": "Sepetteki ürünün fiyatı değişti; lütfen sepeti kontrol edin.",
+                            "sku": product.sku,
+                            "expected_price": str(requested_item.expected_unit_price),
+                            "current_price": str(price.amount),
+                        },
+                    )
+                if stock.quantity < requested_item.quantity:
+                    raise HTTPException(
+                        status_code=409,
+                        detail={
+                            "message": "Sepetteki miktar mevcut stoğu aşıyor.",
+                            "sku": product.sku,
+                            "available": stock.quantity,
+                            "requested": requested_item.quantity,
+                        },
+                    )
+                cart.items.append(
+                    HostCartItem(
+                        quantity=requested_item.quantity,
+                        unit_price=price.amount,
+                        product=product,
+                    )
+                )
+
+            session.flush()
+            result = confirm_cart_in_transaction(session, cart)
     return result
 
 
@@ -206,72 +367,5 @@ def confirm_cart(
 ) -> CartRead:
     with session.begin():
         cart = get_cart(session, cart_id, lock=True)
-        require_active_cart(cart)
-        if not cart.items:
-            raise HTTPException(status_code=409, detail="Boş sepet onaylanamaz.")
-
-        product_ids = sorted(item.product_id for item in cart.items)
-        locked_products = session.scalars(
-            select(Product)
-            .where(Product.id.in_(product_ids))
-            .order_by(Product.id)
-            .with_for_update()
-        ).all()
-        products_by_id = {product.id: product for product in locked_products}
-        current_stocks = {}
-        changes = []
-
-        for item in cart.items:
-            product = products_by_id.get(item.product_id)
-            if product is None:
-                raise HTTPException(status_code=409, detail="Sepetteki ürün artık mevcut değil.")
-            price = latest_price(session, product.id, lock=True)
-            stock = latest_stock(session, product.id, lock=True)
-            if price is None or stock is None:
-                raise HTTPException(
-                    status_code=409,
-                    detail=f"{product.sku} için fiyat veya stok bilgisi bulunamadı.",
-                )
-            current_stocks[product.id] = stock
-            if price.amount != item.unit_price:
-                changes.append(
-                    {
-                        "sku": product.sku,
-                        "cart_price": str(item.unit_price),
-                        "current_price": str(price.amount),
-                    }
-                )
-            if stock.quantity < item.quantity:
-                raise HTTPException(
-                    status_code=409,
-                    detail={
-                        "message": "Sepetteki miktar mevcut stoğu aşıyor.",
-                        "sku": product.sku,
-                        "available": stock.quantity,
-                        "requested": item.quantity,
-                    },
-                )
-
-        if changes:
-            raise HTTPException(
-                status_code=409,
-                detail={
-                    "message": "Sepetteki ürün fiyatları değişti; lütfen sepeti kontrol edin.",
-                    "price_changes": changes,
-                },
-            )
-
-        for item in cart.items:
-            stock = current_stocks[item.product_id]
-            session.add(
-                Stock(
-                    product_id=item.product_id,
-                    quantity=stock.quantity - item.quantity,
-                    recorded_at=datetime.now(timezone.utc),
-                )
-            )
-        cart.status = "confirmed"
-        cart.updated_at = datetime.now(timezone.utc)
-        session.flush()
-        result = cart_response(session, cart)
+        result = confirm_cart_in_transaction(session, cart)
     return result
