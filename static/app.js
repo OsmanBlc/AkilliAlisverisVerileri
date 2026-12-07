@@ -7,6 +7,7 @@ const state = {
   widgetBusy: false,
   checkoutBusy: false,
   checkoutReceipt: null,
+  sortMode: "featured",
 };
 
 const CART_STORAGE_KEY = "iyi-sepet-cart-v1";
@@ -76,11 +77,20 @@ function categoryName(product) {
 }
 
 function visibleProducts() {
-  if (state.activeCategoryId === null) return state.products;
-  return state.products.filter((product) => (
-    product.category.parent_id === state.activeCategoryId
-    || product.category.id === state.activeCategoryId
-  ));
+  const products = state.activeCategoryId === null
+    ? [...state.products]
+    : state.products.filter((product) => (
+      product.category.parent_id === state.activeCategoryId
+      || product.category.id === state.activeCategoryId
+    ));
+  if (state.sortMode === "name") {
+    products.sort((left, right) => left.name.localeCompare(right.name, "tr"));
+  } else if (state.sortMode === "price-asc") {
+    products.sort((left, right) => Number(left.price?.amount || Infinity) - Number(right.price?.amount || Infinity));
+  } else if (state.sortMode === "price-desc") {
+    products.sort((left, right) => Number(right.price?.amount || 0) - Number(left.price?.amount || 0));
+  }
+  return products;
 }
 
 function renderCategories() {
@@ -751,7 +761,17 @@ cartDialog.addEventListener("click", (event) => {
 document.querySelector("#cart-confirm").addEventListener("click", confirmCart);
 document.querySelector("#cart-retry").addEventListener("click", confirmCart);
 document.querySelector("#sort-button").addEventListener("click", () => {
-  showToast("Sıralama seçenekleri yakında burada.");
+  const modes = [
+    ["featured", "Öne çıkanlar"],
+    ["name", "Ada göre"],
+    ["price-asc", "Fiyat: düşükten yükseğe"],
+    ["price-desc", "Fiyat: yüksekten düşüğe"],
+  ];
+  const currentIndex = modes.findIndex(([mode]) => mode === state.sortMode);
+  const [nextMode, label] = modes[(currentIndex + 1) % modes.length];
+  state.sortMode = nextMode;
+  document.querySelector("#sort-button").innerHTML = `${label} <span aria-hidden="true">⌄</span>`;
+  renderProducts();
 });
 
 const siteHeader = document.querySelector(".site-header");

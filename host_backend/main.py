@@ -2,6 +2,7 @@ import hmac
 import json
 import logging
 import os
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 import httpx
@@ -14,10 +15,23 @@ from host_backend.cart import router as cart_router
 
 load_dotenv()
 logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    client = httpx.AsyncClient()
+    application.state.http_client = client
+    try:
+        yield
+    finally:
+        await client.aclose()
+
+
 app = FastAPI(
     title="Akıllı Alışveriş Host Backend",
     description="Widget isteklerini doğrular ve IKWIW SaaS'a iletir.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 app.include_router(cart_router)
 
@@ -91,11 +105,20 @@ async def forward_widget_request(request: Request) -> Response:
         )
 
     try:
-        async with httpx.AsyncClient(timeout=20.0) as client:
+        client = getattr(request.app.state, "http_client", None)
+        if client is None:
+            async with httpx.AsyncClient(timeout=20.0) as temporary_client:
+                upstream_response = await temporary_client.post(
+                    upstream_url,
+                    json=payload,
+                    headers={"Authorization": f"Bearer {upstream_key}"},
+                )
+        else:
             upstream_response = await client.post(
                 upstream_url,
                 json=payload,
                 headers={"Authorization": f"Bearer {upstream_key}"},
+                timeout=20.0,
             )
     except httpx.TimeoutException as error:
         logger.error("IKWIW isteği zaman aşımına uğradı.")

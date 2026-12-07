@@ -15,7 +15,15 @@ def create_database_engine() -> Engine:
             "DATABASE_URL tanımlı değil. .env.example dosyasını .env olarak kopyalayıp "
             "bağlantı ayarlarını yapın."
         )
-    return create_engine(database_url, pool_pre_ping=True)
+    engine_options = {"pool_pre_ping": True}
+    if database_url.startswith(("postgresql://", "postgresql+")):
+        engine_options.update(
+            pool_size=10,
+            max_overflow=20,
+            pool_timeout=30,
+            pool_recycle=1800,
+        )
+    return create_engine(database_url, **engine_options)
 
 
 engine = create_database_engine()

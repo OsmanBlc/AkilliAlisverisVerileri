@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx
@@ -16,13 +17,32 @@ from app.schemas import CategoryRead, PriceRead, ProductRead, StockRead
 from host_backend.cart_schemas import CheckoutCartRequest
 
 logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    client = httpx.AsyncClient()
+    application.state.http_client = client
+    try:
+        yield
+    finally:
+        await client.aclose()
+
+
 app = FastAPI(
     title="Akıllı Alışveriş Katalog API",
     description="Ürün, fiyat, stok ve kategori sorgulama servisi.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 MAX_WIDGET_REQUEST_BYTES = 1_000_000
+
+
+@app.get("/health", tags=["health"])
+def health(session: Session = Depends(get_session)) -> dict[str, str]:
+    session.execute(select(1))
+    return {"status": "ok"}
 
 
 def product_query() -> Select:
@@ -89,10 +109,11 @@ def list_products(
     session: Session = Depends(get_session),
 ) -> list[ProductRead]:
     statement = apply_category_filter(product_query(), category_id)
-    if search:
-        term = f"%{search.strip()}%"
+    term = search.strip() if search else ""
+    if term:
+        pattern = f"%{term}%"
         statement = statement.where(
-            or_(Product.name.ilike(term), Product.sku.ilike(term))
+            or_(Product.name.ilike(pattern), Product.sku.ilike(pattern))
         )
     statement = statement.limit(limit).offset(offset)
     return read_products(statement, session)
@@ -209,11 +230,20 @@ async def query_widget(request: Request) -> Response:
         raise HTTPException(status_code=503, detail="Host API anahtarı yapılandırılmamış.")
 
     try:
-        async with httpx.AsyncClient(timeout=25.0) as client:
+        client = getattr(request.app.state, "http_client", None)
+        if client is None:
+            async with httpx.AsyncClient(timeout=25.0) as temporary_client:
+                upstream_response = await temporary_client.post(
+                    f"{host_backend_url}/widget/query",
+                    json=payload,
+                    headers={"X-API-Key": host_api_key},
+                )
+        else:
             upstream_response = await client.post(
                 f"{host_backend_url}/widget/query",
                 json=payload,
                 headers={"X-API-Key": host_api_key},
+                timeout=25.0,
             )
     except httpx.TimeoutException as error:
         logger.error("Host backend widget isteği zaman aşımına uğradı.")
@@ -234,18 +264,27 @@ async def query_widget(request: Request) -> Response:
 
 
 @app.post("/api/v1/host-carts/checkout", tags=["host carts"])
-async def checkout_host_cart(checkout: CheckoutCartRequest) -> Response:
+async def checkout_host_cart(checkout: CheckoutCartRequest, request: Request) -> Response:
     host_backend_url = os.getenv("HOST_BACKEND_URL", "http://127.0.0.1:8001").rstrip("/")
     host_api_key = os.getenv("HOST_API_KEY")
     if not host_api_key:
         raise HTTPException(status_code=503, detail="Host API anahtarı yapılandırılmamış.")
 
     try:
-        async with httpx.AsyncClient(timeout=35.0) as client:
+        client = getattr(request.app.state, "http_client", None)
+        if client is None:
+            async with httpx.AsyncClient(timeout=35.0) as temporary_client:
+                upstream_response = await temporary_client.post(
+                    f"{host_backend_url}/api/v1/carts/checkout",
+                    json=checkout.model_dump(mode="json"),
+                    headers={"X-API-Key": host_api_key},
+                )
+        else:
             upstream_response = await client.post(
                 f"{host_backend_url}/api/v1/carts/checkout",
                 json=checkout.model_dump(mode="json"),
                 headers={"X-API-Key": host_api_key},
+                timeout=35.0,
             )
     except httpx.TimeoutException as error:
         logger.error("Host backend sepet onayı zaman aşımına uğradı.")
